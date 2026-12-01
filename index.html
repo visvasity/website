@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Visvasity LLC" />
+    <title>Visvasity LLC</title>
+    <style>
+      :root {
+        --ink: #f3f5f3;
+        --muted: #c2c8c3;
+        --highlight: #2e8b57;
+        --surface: #101310;
+      }
+
+      :root[data-theme="light"] {
+        --ink: #141714;
+        --muted: #586059;
+        --surface: #ffffff;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background: var(--surface);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      main {
+        display: grid;
+        width: min(100% - 3rem, 58rem);
+        min-height: calc(100vh - 5.5rem);
+        margin: 0 auto;
+        gap: 2rem;
+        text-align: center;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: min(100% - 3rem, 72rem);
+        margin: 0 auto;
+        padding: 1.75rem 0;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      header span { color: var(--highlight); }
+
+      .theme-toggle {
+        border: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
+        border-radius: 999px;
+        padding: 0.45rem 0.75rem;
+        color: var(--ink);
+        background: transparent;
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .theme-toggle:hover { border-color: var(--highlight); }
+      .theme-toggle:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; }
+
+      h1 {
+        max-width: 15ch;
+        margin: 0 auto;
+        font-size: clamp(3rem, 9vw, 6.5rem);
+        font-weight: 700;
+        line-height: 1.03;
+        letter-spacing: -0.06em;
+      }
+
+      h1 span { color: var(--highlight); }
+
+      a {
+        width: fit-content;
+        margin: 0 auto;
+        padding-bottom: 0.35rem;
+        border-bottom: 2px solid var(--highlight);
+        color: var(--muted);
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      a:hover { color: var(--ink); }
+      a:focus-visible { outline: 2px solid var(--highlight); outline-offset: 5px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>Visvasity <span>LLC</span></div>
+      <button class="theme-toggle" type="button" aria-pressed="true">Light theme</button>
+    </header>
+    <main>
+      <h1>We are building something <span>great.</span><br />Stay tuned!!</h1>
+      <h4>Contact us:  <a href="mailto:contact@visvasity.com">contact@visvasity.com</a></h4>
+    </main>
+    <script>
+      const toggle = document.querySelector(".theme-toggle");
+
+      toggle.addEventListener("click", () => {
+        const isLight = document.documentElement.dataset.theme === "light";
+        document.documentElement.dataset.theme = isLight ? "dark" : "light";
+        toggle.textContent = isLight ? "Light theme" : "Dark theme";
+        toggle.setAttribute("aria-pressed", String(!isLight));
+      });
+    </script>
+  </body>
+</html>
